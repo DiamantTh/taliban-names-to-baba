@@ -1,6 +1,6 @@
 # Taliban Names to Baba
 
-Eine einfache Browser-Erweiterung, die Namen auf Webseiten durch „Baba“ oder eine andere in der Liste festgelegte Form ersetzt. Eine recherchierte [Ausgangsliste](https://gist.github.com/DiamantTh/690f251548dece479d028e4301e592a5) ist voreingestellt und wird bei der Installation geladen. Die HTTPS-Raw-Adresse kann in den Einstellungen geändert werden. Die Auswahl ist nicht vollständig; Quellen stehen in der Liste.
+Eine einfache Browser-Erweiterung, die Namen auf Webseiten durch „Baba“ oder eine andere in der Liste festgelegte Form ersetzt. Die Liste liegt nicht im Add-on, sondern wird über ihre voreingestellte HTTPS-Raw-URL vom [Gist](https://gist.github.com/DiamantTh/690f251548dece479d028e4301e592a5) geladen. Die Adresse kann in den Einstellungen geändert werden. Die Liste wird im Browser lokal zwischengespeichert; Quellen stehen direkt in der Liste.
 
 ## Liste
 
@@ -12,7 +12,7 @@ Max Mustermann
 Erika Musterfrau	Babas
 ```
 
-Die Liste wird beim Speichern und anschließend alle sechs Stunden geladen. Bei einem Fehler bleibt die zuletzt erfolgreich geladene Liste erhalten. Der Browser kontaktiert dafür den angegebenen Server; Seiteninhalte werden nicht an diesen übertragen.
+Die Liste wird bei der Installation, beim Speichern der Adresse und anschließend alle sechs Stunden per HTTPS geladen. Bei einem Fehler bleibt die zuletzt erfolgreich geladene Liste im Browser-Cache erhalten. Der Browser kontaktiert dafür den angegebenen Server; Seiteninhalte werden nicht an diesen übertragen.
 
 ## Installation für die Entwicklung
 
