@@ -1,0 +1,23 @@
+# Taliban Names to Baba
+
+Eine einfache Browser-Erweiterung, die Namen auf Webseiten durch „Baba“ oder eine andere in der Liste festgelegte Form ersetzt. Eine recherchierte [Ausgangsliste](https://gist.github.com/DiamantTh/690f251548dece479d028e4301e592a5) ist voreingestellt und wird bei der Installation geladen. Die HTTPS-Raw-Adresse kann in den Einstellungen geändert werden. Die Auswahl ist nicht vollständig; Quellen stehen in der Liste.
+
+## Liste
+
+UTF-8-Text, ein Name pro Zeile. Standardersetzung ist `Baba`. Nach einem **Tabulator** kann eine andere Ersetzung stehen, etwa `Babas`. Leerzeilen und Zeilen, die mit `#` beginnen, werden ignoriert. Beispiel:
+
+```text
+# Beispielnamen
+Max Mustermann
+Erika Musterfrau	Babas
+```
+
+Die Liste wird beim Speichern und anschließend alle sechs Stunden geladen. Bei einem Fehler bleibt die zuletzt erfolgreich geladene Liste erhalten. Der Browser kontaktiert dafür den angegebenen Server; Seiteninhalte werden nicht an diesen übertragen.
+
+## Installation für die Entwicklung
+
+- Firefox: `about:debugging` öffnen, „Dieser Firefox“ und „Temporäres Add-on laden“ wählen und `manifest.json` auswählen. Die temporäre Installation endet beim Schließen von Firefox.
+- Chromium/Chrome: `chrome://extensions` öffnen, Entwicklermodus aktivieren und über „Entpackte Erweiterung laden“ diesen Ordner auswählen.
+- In den Erweiterungsdetails die Optionen öffnen und die voreingestellte Raw-URL prüfen oder eine eigene Adresse speichern. Bereits ersetzte Texte lassen sich durch Neuladen der Seite zurücksetzen; nach Listenänderungen werden bereits ersetzte Namen nicht automatisch zurückverwandelt.
+
+Ersetzt werden sichtbare und andere normale Textknoten, auch bei dynamisch hinzugefügten Inhalten. Eingabefelder, bearbeitbare Bereiche sowie Code- und Skriptbereiche bleiben unangetastet. Namen, die über mehrere HTML-Elemente verteilt sind, werden nicht erfasst.
