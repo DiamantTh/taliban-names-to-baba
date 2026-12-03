@@ -21,3 +21,9 @@ Die Liste wird beim Speichern und anschließend alle sechs Stunden geladen. Bei 
 - In den Erweiterungsdetails die Optionen öffnen und die voreingestellte Raw-URL prüfen oder eine eigene Adresse speichern. Bereits ersetzte Texte lassen sich durch Neuladen der Seite zurücksetzen; nach Listenänderungen werden bereits ersetzte Namen nicht automatisch zurückverwandelt.
 
 Ersetzt werden sichtbare und andere normale Textknoten, auch bei dynamisch hinzugefügten Inhalten. Eingabefelder, bearbeitbare Bereiche sowie Code- und Skriptbereiche bleiben unangetastet. Namen, die über mehrere HTML-Elemente verteilt sind, werden nicht erfasst.
+
+## Lizenz
+
+Dieses Projekt steht unter der GNU Affero General Public License, Version 3
+oder (nach Ihrer Wahl) jeder späteren Version. Der vollständige Lizenztext
+steht in der Datei [LICENSE](LICENSE).
