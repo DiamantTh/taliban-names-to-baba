@@ -24,18 +24,17 @@ Ersetzt werden sichtbare und andere normale Textknoten, auch bei dynamisch hinzu
 
 ## Browser-Releases bauen
 
-Die bevorzugte Firefox-Version nutzt Manifest V2. Die Versionsnummer wird in `manifest.json` gepflegt. Der Paketbauer leitet daraus nur für Chrome eine Manifest-V3-Kompatibilitätsfassung ab. Mit Python 3 lassen sich beide Pakete erzeugen:
+Der Release nutzt die bevorzugte Manifest-V2-Version für Firefox. Die Versionsnummer wird in `manifest.json` gepflegt. Mit Python 3 lässt sich das Paket erzeugen:
 
 ```sh
 python3 scripts/build_release.py
 ```
 
-Die ZIP-Dateien liegen danach in `dist/` und enthalten jeweils ein browserspezifisches Manifest:
+Das ZIP liegt danach in `dist/`:
 
-- `taliban-names-to-baba-v<Version>-chrome.zip` für Chrome und Chromium;
 - `taliban-names-to-baba-v<Version>-firefox.zip` zum Einreichen bei AMO.
 
-Einzelne Pakete lassen sich mit `--browser chrome` oder `--browser firefox` bauen. Firefox muss vor der Installation in Release-Versionen von Mozilla signiert werden; dafür das Firefox-ZIP bei AMO einreichen. Chrome unterstützt Manifest V2 seit Version 139 nicht mehr, daher kann der Chrome-Release nicht dieselben Hintergrundfunktionen wie die bevorzugte Firefox-Version nutzen.
+Firefox muss vor der Installation in Release-Versionen von Mozilla signiert werden; dafür das Firefox-ZIP bei AMO einreichen. Für Chrome wird bewusst kein Manifest-V3-Paket erzeugt. Chrome unterstützt Manifest V2 seit Version 139 nicht mehr.
 
 ## Lizenz
 

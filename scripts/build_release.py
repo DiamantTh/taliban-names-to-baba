@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build installable ZIP packages for Chrome/Chromium and Firefox."""
+"""Build the preferred Manifest V2 ZIP package for Firefox."""
 
 from __future__ import annotations
 
@@ -14,28 +14,12 @@ PACKAGE_FILES = ("README.md", "LICENSE", "src/background.js", "src/content.js",
                  "src/options.css", "src/options.html", "src/options.js")
 
 
-def manifest_for(browser: str) -> dict:
+def build(output_dir: Path) -> Path:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
-    if browser == "chrome":
-        background = manifest["background"]
-        manifest["manifest_version"] = 3
-        manifest["host_permissions"] = [
-            permission for permission in manifest["permissions"] if "://" in permission
-        ]
-        manifest["permissions"] = [
-            permission for permission in manifest["permissions"] if "://" not in permission
-        ]
-        manifest["optional_host_permissions"] = manifest.pop("optional_permissions", [])
-        background.pop("persistent", None)
-        background["service_worker"] = background.pop("scripts")[0]
-        manifest.pop("browser_specific_settings", None)
-    return manifest
-
-
-def build(browser: str, output_dir: Path) -> Path:
-    manifest = manifest_for(browser)
+    if manifest.get("manifest_version") != 2:
+        raise ValueError("The preferred release manifest must remain Manifest V2.")
     version = manifest["version"]
-    archive = output_dir / f"taliban-names-to-baba-v{version}-{browser}.zip"
+    archive = output_dir / f"taliban-names-to-baba-v{version}-firefox.zip"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as package:
@@ -51,13 +35,10 @@ def build(browser: str, output_dir: Path) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--browser", choices=("chrome", "firefox", "all"), default="all")
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
 
-    browsers = ("chrome", "firefox") if args.browser == "all" else (args.browser,)
-    for browser in browsers:
-        print(build(browser, args.output.resolve()))
+    print(build(args.output.resolve()))
 
 
 if __name__ == "__main__":
