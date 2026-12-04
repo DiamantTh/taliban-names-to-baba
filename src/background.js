@@ -14,9 +14,23 @@ function parseList(text) {
 async function refresh(url) {
   const parsed = new URL(url);
   if (parsed.protocol !== 'https:') throw new Error('Die Listenadresse muss HTTPS verwenden.');
-  const response = await fetch(parsed.href, { cache: 'no-store', credentials: 'omit' });
-  if (!response.ok) throw new Error(`Liste konnte nicht geladen werden (HTTP ${response.status}).`);
-  const entries = parseList(await response.text());
+  if (parsed.username || parsed.password) throw new Error('Die Listenadresse darf keine Zugangsdaten enthalten.');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  let text;
+  try {
+    const response = await fetch(parsed.href, {
+      cache: 'no-store', credentials: 'omit', signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`Liste konnte nicht geladen werden (HTTP ${response.status}).`);
+    text = await response.text();
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('Zeitüberschreitung beim Laden der Liste.');
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+  const entries = parseList(text);
   if (!entries.length) throw new Error('Die Liste enthält keine Namen.');
   await api.storage.local.set({ [KEY]: { url: parsed.href, entries, updatedAt: Date.now() } });
   return entries.length;

@@ -1,12 +1,18 @@
 {
-  "manifest_version": 3,
+  "manifest_version": 2,
   "name": "Taliban Names to Baba",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Ersetzt Namen aus einer selbst bereitgestellten Liste auf Webseiten.",
-  "permissions": ["storage", "alarms"],
-  "host_permissions": ["https://*/*"],
-  "background": { "service_worker": "src/background.js", "scripts": ["src/background.js"] },
+  "permissions": ["storage", "alarms", "https://gist.githubusercontent.com/*"],
+  "optional_permissions": ["https://*/*"],
+  "background": { "scripts": ["src/background.js"], "persistent": true },
   "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["src/content.js"], "run_at": "document_idle", "all_frames": true }],
   "options_ui": { "page": "src/options.html", "open_in_tab": true },
-  "browser_specific_settings": { "gecko": { "id": "baba-replacer@diamantth.local", "strict_min_version": "109.0" } }
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "baba-replacer@diamantth.local",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
 }

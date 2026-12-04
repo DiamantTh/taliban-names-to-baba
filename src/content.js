@@ -1,10 +1,14 @@
 const api = globalThis.browser || globalThis.chrome;
 let pattern = null;
 let replacements = new Map();
+const lastWrittenValues = new WeakMap();
 const excluded = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'CODE', 'PRE']);
 
 function configure(entries) {
-  replacements = new Map(entries.map(({ name, replacement }) => [name.toLocaleLowerCase(), replacement]));
+  const validEntries = Array.isArray(entries) ? entries.filter(entry =>
+    typeof entry?.name === 'string' && entry.name && typeof entry.replacement === 'string'
+  ) : [];
+  replacements = new Map(validEntries.map(({ name, replacement }) => [name.toLowerCase(), replacement]));
   const names = [...replacements.keys()].sort((a, b) => b.length - a.length);
   pattern = names.length ? new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}_])(${names.map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?=$|[^\\p{L}\\p{M}\\p{N}_])`, 'giu') : null;
   scan(document.body);
@@ -22,8 +26,13 @@ function scan(root) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const node of nodes) {
-    const value = node.nodeValue.replace(pattern, (_, prefix, name) => prefix + replacements.get(name.toLocaleLowerCase()));
-    if (value !== node.nodeValue) node.nodeValue = value;
+    const original = node.nodeValue;
+    if (lastWrittenValues.get(node) === original) continue;
+    const value = original.replace(pattern, (_, prefix, name) => prefix + replacements.get(name.toLowerCase()));
+    if (value !== original) {
+      lastWrittenValues.set(node, value);
+      node.nodeValue = value;
+    }
   }
 }
 api.storage.local.get('babaSettings').then(({ babaSettings }) => configure(babaSettings?.entries || []));

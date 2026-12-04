@@ -13,6 +13,12 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   status.textContent = 'Liste wird geladen …';
   try {
+    const parsedUrl = new URL(url.value);
+    if (parsedUrl.protocol !== 'https:' || parsedUrl.username || parsedUrl.password) {
+      throw new Error('Bitte eine HTTPS-Adresse ohne Zugangsdaten angeben.');
+    }
+    const granted = await api.permissions.request({ origins: [`${parsedUrl.origin}/*`] });
+    if (!granted) throw new Error('Der Zugriff auf den Listenserver wurde nicht erteilt.');
     const result = await api.runtime.sendMessage({ type: 'refresh-list', url: url.value });
     status.textContent = result.error || `${result.count} Namen geladen.`;
   } catch (error) { status.textContent = error.message; }

@@ -12,7 +12,7 @@ Max Mustermann
 Erika Musterfrau	Babas
 ```
 
-Die Liste wird bei der Installation, beim Speichern der Adresse und anschließend alle sechs Stunden per HTTPS geladen. Bei einem Fehler bleibt die zuletzt erfolgreich geladene Liste im Browser-Cache erhalten. Der Browser kontaktiert dafür den angegebenen Server; Seiteninhalte werden nicht an diesen übertragen.
+Die Liste wird bei der Installation, beim Speichern der Adresse und anschließend alle sechs Stunden per HTTPS geladen. Für die voreingestellte Gist-Domain ist der Zugriff bereits vorgesehen; bei einer anderen Domain fragt der Browser vor dem ersten Abruf nach Zugriff. Bei einem Fehler bleibt die zuletzt erfolgreich geladene Liste im Browser-Cache erhalten. Der Browser kontaktiert dafür den angegebenen Server; Seiteninhalte werden nicht an diesen übertragen.
 
 ## Installation für die Entwicklung
 
@@ -21,6 +21,21 @@ Die Liste wird bei der Installation, beim Speichern der Adresse und anschließen
 - In den Erweiterungsdetails die Optionen öffnen und die voreingestellte Raw-URL prüfen oder eine eigene Adresse speichern. Bereits ersetzte Texte lassen sich durch Neuladen der Seite zurücksetzen; nach Listenänderungen werden bereits ersetzte Namen nicht automatisch zurückverwandelt.
 
 Ersetzt werden sichtbare und andere normale Textknoten, auch bei dynamisch hinzugefügten Inhalten. Eingabefelder, bearbeitbare Bereiche sowie Code- und Skriptbereiche bleiben unangetastet. Namen, die über mehrere HTML-Elemente verteilt sind, werden nicht erfasst.
+
+## Browser-Releases bauen
+
+Die bevorzugte Firefox-Version nutzt Manifest V2. Die Versionsnummer wird in `manifest.json` gepflegt. Der Paketbauer leitet daraus nur für Chrome eine Manifest-V3-Kompatibilitätsfassung ab. Mit Python 3 lassen sich beide Pakete erzeugen:
+
+```sh
+python3 scripts/build_release.py
+```
+
+Die ZIP-Dateien liegen danach in `dist/` und enthalten jeweils ein browserspezifisches Manifest:
+
+- `taliban-names-to-baba-v<Version>-chrome.zip` für Chrome und Chromium;
+- `taliban-names-to-baba-v<Version>-firefox.zip` zum Einreichen bei AMO.
+
+Einzelne Pakete lassen sich mit `--browser chrome` oder `--browser firefox` bauen. Firefox muss vor der Installation in Release-Versionen von Mozilla signiert werden; dafür das Firefox-ZIP bei AMO einreichen. Chrome unterstützt Manifest V2 seit Version 139 nicht mehr, daher kann der Chrome-Release nicht dieselben Hintergrundfunktionen wie die bevorzugte Firefox-Version nutzen.
 
 ## Lizenz
 
